@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Gotham Chess Simulator (V2)</title>
+<title>Gotham Chess Simulator</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -267,7 +267,7 @@ const next=k=>{if(id!==gid||over)return;
 const c=[t,...S.b.map((p,i)=>i).filter(i=>S.b[i]&&col(S.b[i])===me&&i!==t&&S.b[i].toUpperCase()!=="K").sort((a,b)=>VAL[S.b[b].toUpperCase()]-VAL[S.b[a].toUpperCase()])];
 const tg=c.find(i=>{const p=S.b[i];if(!p||col(p)!==me||p.toUpperCase()==="K")return false;S.b[i]=null;const ok=!inCheck(S,me);S.b[i]=p;return ok});
 if(tg===undefined||k>=n)return cb();
-laser(tg,()=>{if(id!==gid||over)return;S.b[tg]=null;S.ep=-1;reviewMoves[reviewMoves.length-1].board=S.b.slice();sans[sans.length-1]+="⚡";render();setTimeout(()=>next(k+1),k+1<n?300:350)})};
+laser(tg,()=>{if(id!==gid||over)return;try{const bweomp=new Audio("bweomp.mp3");bweomp.volume=.8;const playback=bweomp.play();if(playback&&playback.catch)playback.catch(()=>{});}catch(e){}S.b[tg]=null;S.ep=-1;reviewMoves[reviewMoves.length-1].board=S.b.slice();sans[sans.length-1]+="⚡";render();setTimeout(()=>next(k+1),k+1<n?300:350)})};
 next(0)}
 let settings={elo:2500,theme:"dark",board:"green"};
 try{const saved=JSON.parse(localStorage.getItem("gcsSettingsV2")||"null");if(saved)settings={...settings,...saved};}catch(e){}
