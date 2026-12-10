@@ -257,6 +257,22 @@ later(first?1800:1000,()=>{goEvil();render();
 later(first?1300:1000,()=>{calm();
 later(450,()=>{say=p1(n>1?["Why stop at one?","Two for the price of one. Three, actually.","Multiple blunders, multiple deletions.","You’re losing a few pieces today."]:first?["THAT’S IT.","You’ve made me do this.","Enough.","That. Was. Unacceptable."]:["Another bad move? DELETED.","Laser eyes: online.","That one hurt me personally.","Your piece has been… removed."]);render();
 later(600,()=>smite(m.t,()=>{if(over)return;busy=false;raging=false;const s2=status();if(s2){end(s2.r,s2.w);return}render();bot()},n))})})})}
+// Preload the custom laser-destruction sound and reuse one audio player.
+const bweompAudio = new Audio(new URL("bweomp.mp3", document.baseURI).href);
+bweompAudio.preload = "auto";
+bweompAudio.volume = 0.8;
+let bweompUnlocked = false;
+function unlockBweomp(){
+  if(bweompUnlocked)return;
+  bweompAudio.muted = true;
+  const p=bweompAudio.play();
+  if(p&&p.then)p.then(()=>{bweompAudio.pause();bweompAudio.currentTime=0;bweompAudio.muted=false;bweompUnlocked=true;}).catch(()=>{bweompAudio.muted=false;});
+}
+document.addEventListener("pointerdown", unlockBweomp, {once:true});
+document.addEventListener("keydown", unlockBweomp, {once:true});
+function playBweomp(){
+  try{bweompAudio.pause();bweompAudio.currentTime=0;bweompAudio.muted=false;const p=bweompAudio.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+}
 function zap(){}
 function laser(sq,done){const el=document.querySelector('.sq[data-s="'+sq+'"]'),av=$("oav").getBoundingClientRect(),r=el.getBoundingClientRect(),ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("class","lz shake");
 [.39,.61].forEach(f=>{const l=document.createElementNS(ns,"line");l.setAttribute("x1",av.left+av.width*f);l.setAttribute("y1",av.top+av.height*.38);l.setAttribute("x2",r.left+r.width/2);l.setAttribute("y2",r.top+r.height/2);svg.appendChild(l)});
@@ -267,7 +283,7 @@ const next=k=>{if(id!==gid||over)return;
 const c=[t,...S.b.map((p,i)=>i).filter(i=>S.b[i]&&col(S.b[i])===me&&i!==t&&S.b[i].toUpperCase()!=="K").sort((a,b)=>VAL[S.b[b].toUpperCase()]-VAL[S.b[a].toUpperCase()])];
 const tg=c.find(i=>{const p=S.b[i];if(!p||col(p)!==me||p.toUpperCase()==="K")return false;S.b[i]=null;const ok=!inCheck(S,me);S.b[i]=p;return ok});
 if(tg===undefined||k>=n)return cb();
-laser(tg,()=>{if(id!==gid||over)return;try{const bweomp=new Audio("bweomp.mp3");bweomp.volume=.8;const playback=bweomp.play();if(playback&&playback.catch)playback.catch(()=>{});}catch(e){}S.b[tg]=null;S.ep=-1;reviewMoves[reviewMoves.length-1].board=S.b.slice();sans[sans.length-1]+="⚡";render();setTimeout(()=>next(k+1),k+1<n?300:350)})};
+laser(tg,()=>{if(id!==gid||over)return;playBweomp();S.b[tg]=null;S.ep=-1;reviewMoves[reviewMoves.length-1].board=S.b.slice();sans[sans.length-1]+="⚡";render();setTimeout(()=>next(k+1),k+1<n?300:350)})};
 next(0)}
 let settings={elo:2500,theme:"dark",board:"green"};
 try{const saved=JSON.parse(localStorage.getItem("gcsSettingsV2")||"null");if(saved)settings={...settings,...saved};}catch(e){}
